@@ -1,0 +1,184 @@
+# Common French words that are easy to picture, in teaching order.
+# One word per line: nouns with their article, verbs in the infinitive.
+# Edit freely: add your own words, reorder, or delete lines.
+
+# 1
+le chat
+le chien
+la pomme
+l'eau
+manger
+# 2
+la maison
+le soleil
+le pain
+boire
+grand
+# 3
+la femme
+l'homme
+l'enfant
+dormir
+petit
+# 4
+le livre
+la table
+la chaise
+lire
+rouge
+# 5
+la fleur
+l'arbre
+l'oiseau
+courir
+vert
+# 6
+la voiture
+la rue
+le vélo
+marcher
+bleu
+# 7
+le lait
+le fromage
+l'œuf
+cuisiner
+chaud
+# 8
+la main
+la tête
+l'œil
+regarder
+froid
+# 9
+la porte
+la fenêtre
+le lit
+ouvrir
+blanc
+# 10
+la mer
+la montagne
+le ciel
+nager
+beau
+# 11
+le garçon
+la fille
+le bébé
+jouer
+heureux
+# 12
+le café
+le thé
+la tasse
+le verre
+noir
+# 13
+la lune
+l'étoile
+la nuit
+le jour
+jaune
+# 14
+la pluie
+la neige
+le vent
+le nuage
+tomber
+# 15
+le poisson
+le poulet
+le riz
+la soupe
+acheter
+# 16
+la bouche
+le nez
+l'oreille
+les cheveux
+parler
+# 17
+le pied
+la jambe
+le bras
+le dos
+sauter
+# 18
+la chemise
+le pantalon
+la robe
+les chaussures
+porter
+# 19
+le train
+le bus
+l'avion
+le bateau
+voyager
+# 20
+l'école
+le stylo
+le sac
+le papier
+écrire
+# 21
+la ville
+le pont
+le magasin
+la route
+conduire
+# 22
+la cuisine
+le couteau
+la fourchette
+la cuillère
+couper
+# 23
+la clé
+le téléphone
+l'ordinateur
+la lampe
+écouter
+# 24
+le cheval
+la vache
+le cochon
+le mouton
+le lapin
+# 25
+la tomate
+la carotte
+la pomme de terre
+l'oignon
+la salade
+# 26
+l'orange
+la banane
+la fraise
+le citron
+le raisin
+# 27
+le père
+la mère
+le frère
+la sœur
+la famille
+# 28
+le jardin
+l'herbe
+la forêt
+la rivière
+la plage
+# 29
+chanter
+danser
+rire
+pleurer
+sourire
+# 30
+vieux
+jeune
+sale
+propre
+fatigué

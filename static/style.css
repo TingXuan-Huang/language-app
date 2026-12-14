@@ -1,0 +1,178 @@
+/* Imagier looks like a French school notebook: ink-blue writing on white paper, a red margin
+   line, and each word written on Seyès ruling (the lined paper French children learn to write on). */
+
+/* Imagier Sans is a cut-down Andika, a typeface made for people learning to read. The regular
+   weight includes the phonetic alphabet, so nasal vowels such as ɑ̃ are drawn correctly. */
+@font-face { font-family: "Imagier Sans"; font-weight: 400; font-display: swap; src: url("fonts/imagier-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Imagier Sans"; font-weight: 700; font-display: swap; src: url("fonts/imagier-sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Playwrite FR Moderne"; font-weight: 400; font-display: swap; src: url("fonts/playwrite-fr-moderne-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --paper: #fdfdfb;
+  --ink: #1c2b6d;          /* fountain-pen blue, used instead of black */
+  --pencil: #59628a;       /* secondary text */
+  --rule: #e1e5f7;         /* faint ruling */
+  --rule-strong: #b4bdea;  /* the line you write on */
+  --margin: #e0485a;       /* margin line; also feminine nouns and wrong answers */
+  --masculine: #1e5fd0;
+  --good: #17805a;
+  --marker: #ffe76a;       /* highlighter */
+  --row: 2rem;             /* height of one ruled row */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Imagier Sans", system-ui, sans-serif;
+}
+
+/* The notebook margin holds the navigation. */
+#tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1.5rem 1rem;
+  border-right: 2px solid var(--margin);
+}
+.wordmark { font: 400 1.5rem/1.6 "Playwrite FR Moderne", cursive; margin-bottom: 1.25rem; }
+#tabs button { border: 0; background: none; padding: 0.15rem 0.3rem; font-size: 1.05rem; border-radius: 0; }
+#tabs button[aria-current="page"] { background: linear-gradient(transparent 45%, var(--marker) 45%); font-weight: 700; }
+
+#page { padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 48rem; }
+#notice { margin: 0 0 1.5rem; padding: 0.6rem 0.9rem; background: var(--marker); }
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.75rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.5rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--rule-strong); }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+p { margin: 0 0 0.75rem; max-width: 38rem; }
+a { color: inherit; }
+.lead { font-size: 1.2rem; }
+.hint, .credit, .gloss, .spelled { color: var(--pencil); font-size: 0.95rem; font-weight: 400; }
+.ipa { color: var(--pencil); font-weight: 400; }
+
+button, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.35rem;
+  background: #fff;
+}
+button:hover:not(:disabled) { background: var(--marker); }
+button:disabled { cursor: default; opacity: 0.55; }
+button.primary { background: var(--ink); color: #fff; }
+button.primary:hover:not(:disabled) { background: #101b4d; }
+button.link, button.sentence { border: 0; background: none; padding: 0; text-align: left; border-radius: 0; }
+button.link { text-decoration: underline; color: var(--pencil); }
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; box-shadow: 0 0 0 1px var(--ink); }
+input[type="text"], input[type="search"] {
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid var(--rule-strong);
+  background: #fff;
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: 1.2rem;
+}
+.buttons, .write, .accents { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.write { align-items: center; max-width: 30rem; }
+.accents { flex-basis: 100%; }
+.accents button { padding: 0.15rem 0.6rem; border-color: var(--rule-strong); }
+
+/* A picture, pasted onto the page. */
+.picture {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;  /* show the whole photo: cropping could cut off the very thing it shows */
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--rule-strong);
+  margin: 0 0 1rem;
+}
+.picture.emoji { display: grid; place-items: center; font-size: clamp(4rem, 22vw, 9rem); line-height: 1; }
+
+/* The French word, written on Seyès ruling. Each line of text takes two ruled rows, and the
+   padding is tuned to the typeface so that the letters stand on a strong line at any font size. */
+.word-line {
+  max-width: 26rem;
+  margin: 0 0 0.5rem;
+  padding: calc(var(--row) - 0.4em) 0.5rem 0.4em calc(var(--row) / 2);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: calc(var(--row) * 2);
+  background-image:
+    linear-gradient(var(--rule-strong) 1px, transparent 1px),
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 100% var(--row), 100% calc(var(--row) / 4), var(--row) 100%;
+  border-left: 2px solid var(--margin);
+}
+.article.m { color: var(--masculine); }
+.article.f { color: var(--margin); }
+
+.card .ipa { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.say-it { color: var(--pencil); border-left: 2px solid var(--rule-strong); padding-left: 0.75rem; }
+.sentence { display: block; font-size: 1.15rem; margin: 0 0 0.5rem; }
+.sentence::before { content: "▸ "; color: var(--pencil); }
+.sentence.example { font-style: italic; }
+.translation { margin-top: 0.5rem; }
+.heard { min-height: 1.5em; }
+.heard.good { color: var(--good); font-weight: 700; }
+.heard.bad { color: var(--margin); font-weight: 700; }
+button.next { margin-top: 1rem; }
+
+/* Exercises */
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 34rem; margin-bottom: 1rem; }
+.choice { padding: 0.5rem; font-size: 1.3rem; font-weight: 700; }
+.choice .picture { margin: 0; max-width: none; border: 0; padding: 0; }
+.choices.words .choice { padding: 0.9rem 0.5rem; }
+.choice.right { border-color: var(--good); box-shadow: 0 0 0 3px var(--good); opacity: 1; }
+.choice.wrong { border-color: var(--margin); box-shadow: 0 0 0 3px var(--margin); }
+
+/* My words */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.tile { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.4rem; text-align: left; font-weight: 700; border-color: var(--rule-strong); }
+.tile .picture { margin: 0 0 0.25rem; border: 0; padding: 0; font-size: 3.5rem; }
+.level { font-size: 0.85rem; font-weight: 400; color: var(--pencil); }
+.level.familiar { color: var(--masculine); }
+.level.known { color: var(--good); }
+.opened:not(:empty) { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule-strong); }
+
+/* Sounds */
+.spelled { margin-left: 0.4rem; }
+.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.example-word { display: flex; flex-direction: column; align-items: flex-start; padding: 0.4rem 0.7rem; border-color: var(--rule-strong); text-align: left; }
+.example-word .fr { font-size: 1.25rem; font-weight: 700; }
+
+/* Progress */
+.level-bar { display: flex; max-width: 38rem; height: var(--row); margin-bottom: 0.4rem; border: 1px solid var(--ink); }
+.level-bar span { display: grid; place-items: center; min-width: 1.75rem; font-size: 0.9rem; font-weight: 700; }
+.level-bar .learning { background: var(--marker); }
+.level-bar .familiar { background: var(--rule-strong); }
+.level-bar .known { background: var(--good); color: #fff; }
+table { border-collapse: collapse; max-width: 38rem; width: 100%; margin-bottom: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.95rem; color: var(--pencil); font-weight: 400; }
+td:last-child, th:last-child { white-space: nowrap; }
+tr.weak td:last-child { color: var(--margin); font-weight: 700; }
+td .say-it { margin: 0.3rem 0 0; font-size: 0.95rem; }
+.misses { padding-left: 1.2rem; }
+.coach-note { white-space: pre-wrap; margin-top: 1rem; }
+.coach-note:not(:empty) { border-left: 2px solid var(--margin); padding-left: 0.9rem; }
+
+@media (max-width: 44rem) {
+  body { grid-template-columns: 1fr; }
+  #tabs { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; padding: 0.75rem 1rem; border-right: 0; border-bottom: 2px solid var(--margin); }
+  .wordmark { margin: 0 0.5rem 0 0; font-size: 1.2rem; }
+  .word-line { font-size: 2.1rem; }
+}

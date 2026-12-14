@@ -1,0 +1,240 @@
+[
+  {
+    "id": "u", "group": "Vowels", "name": "u (as in tu)", "spelled": "u, û", "ipa": ["y"],
+    "how": "Say “ee” as in see and hold your tongue exactly there. Now round your lips into a tight circle, as if whistling. The tongue says “ee” while the lips say “oo”.",
+    "note": "Don't let it slide to “oo”: tu (you) and tout (all) are different words.",
+    "examples": [
+      {"french": "tu", "ipa": "ty", "english": "you"},
+      {"french": "la rue", "ipa": "la ʁy", "english": "the street"},
+      {"french": "la lune", "ipa": "la lyn", "english": "the moon"},
+      {"french": "salut", "ipa": "saly", "english": "hi"}
+    ]
+  },
+  {
+    "id": "ou", "group": "Vowels", "name": "ou (as in vous)", "spelled": "ou, où, oû", "ipa": ["u"],
+    "how": "Like “oo” in food, with the lips pushed forward and rounded. Keep it short and steady.",
+    "examples": [
+      {"french": "vous", "ipa": "vu", "english": "you (polite)"},
+      {"french": "rouge", "ipa": "ʁuʒ", "english": "red"},
+      {"french": "le jour", "ipa": "lə ʒuʁ", "english": "the day"},
+      {"french": "la bouche", "ipa": "la buʃ", "english": "the mouth"}
+    ]
+  },
+  {
+    "id": "e-closed", "group": "Vowels", "name": "é (as in café)", "spelled": "é, and the endings -er and -ez", "ipa": ["e"],
+    "how": "Like the start of “ay” in day, but stop before it glides to “ee”. Lips spread, one clean sound.",
+    "examples": [
+      {"french": "le café", "ipa": "lə kafe", "english": "the coffee"},
+      {"french": "l'école", "ipa": "lekɔl", "english": "the school"},
+      {"french": "parler", "ipa": "paʁle", "english": "to speak"},
+      {"french": "le nez", "ipa": "lə ne", "english": "the nose"}
+    ]
+  },
+  {
+    "id": "e-open", "group": "Vowels", "name": "è (as in mère)", "spelled": "è, ê, ai, ei, and e before two consonants", "ipa": ["ɛ"],
+    "how": "Like “e” in bed. The mouth is more open than for é.",
+    "examples": [
+      {"french": "la mère", "ipa": "la mɛʁ", "english": "the mother"},
+      {"french": "la tête", "ipa": "la tɛt", "english": "the head"},
+      {"french": "le lait", "ipa": "lə lɛ", "english": "the milk"},
+      {"french": "merci", "ipa": "mɛʁsi", "english": "thank you"}
+    ]
+  },
+  {
+    "id": "eu", "group": "Vowels", "name": "eu (as in deux, fleur)", "spelled": "eu, œu", "ipa": ["ø", "œ"],
+    "how": "Say é, then round your lips without moving your tongue: that is the eu of deux. Before a consonant that is pronounced, the mouth opens a little more, as in fleur.",
+    "examples": [
+      {"french": "deux", "ipa": "dø", "english": "two"},
+      {"french": "bleu", "ipa": "blø", "english": "blue"},
+      {"french": "la fleur", "ipa": "la flœʁ", "english": "the flower"},
+      {"french": "le cœur", "ipa": "lə kœʁ", "english": "the heart"}
+    ]
+  },
+  {
+    "id": "e-mute", "group": "Vowels", "name": "e (as in le)", "spelled": "e without an accent, in short words and inside words", "ipa": ["ə"],
+    "how": "A short, relaxed “uh” with slightly rounded lips. It is often swallowed in fast speech.",
+    "examples": [
+      {"french": "le", "ipa": "lə", "english": "the"},
+      {"french": "je", "ipa": "ʒə", "english": "I"},
+      {"french": "petit", "ipa": "pəti", "english": "small"},
+      {"french": "regarder", "ipa": "ʁəɡaʁde", "english": "to look at"}
+    ]
+  },
+  {
+    "id": "o", "group": "Vowels", "name": "o, au, eau", "spelled": "o, ô, au, eau", "ipa": ["o", "ɔ"],
+    "how": "au and eau are simply “o”: lips rounded, one steady sound that never glides to “oh-oo”. Before a consonant that is pronounced, o is more open, as in pomme.",
+    "examples": [
+      {"french": "l'eau", "ipa": "lo", "english": "the water"},
+      {"french": "beau", "ipa": "bo", "english": "beautiful"},
+      {"french": "chaud", "ipa": "ʃo", "english": "hot"},
+      {"french": "la pomme", "ipa": "la pɔm", "english": "the apple"}
+    ]
+  },
+  {
+    "id": "oi", "group": "Vowels", "name": "oi (as in moi)", "spelled": "oi, oy", "ipa": ["wa"],
+    "how": "Always “wa”.",
+    "examples": [
+      {"french": "moi", "ipa": "mwa", "english": "me"},
+      {"french": "trois", "ipa": "tʁwa", "english": "three"},
+      {"french": "boire", "ipa": "bwaʁ", "english": "to drink"},
+      {"french": "le poisson", "ipa": "lə pwasɔ̃", "english": "the fish"}
+    ]
+  },
+  {
+    "id": "an", "group": "Nasal vowels", "name": "an / en", "spelled": "an, am, en, em", "ipa": ["ɑ̃"],
+    "how": "Open your mouth for “ah” and let the air out through your nose. Do not finish with an n: the tongue never touches the roof of the mouth.",
+    "examples": [
+      {"french": "l'enfant", "ipa": "lɑ̃fɑ̃", "english": "the child"},
+      {"french": "grand", "ipa": "ɡʁɑ̃", "english": "big"},
+      {"french": "blanc", "ipa": "blɑ̃", "english": "white"},
+      {"french": "manger", "ipa": "mɑ̃ʒe", "english": "to eat"}
+    ]
+  },
+  {
+    "id": "on", "group": "Nasal vowels", "name": "on", "spelled": "on, om", "ipa": ["ɔ̃"],
+    "how": "Round your lips as for “o” and send the air through your nose. No n at the end.",
+    "examples": [
+      {"french": "bon", "ipa": "bɔ̃", "english": "good"},
+      {"french": "la maison", "ipa": "la mɛzɔ̃", "english": "the house"},
+      {"french": "le pont", "ipa": "lə pɔ̃", "english": "the bridge"},
+      {"french": "non", "ipa": "nɔ̃", "english": "no"}
+    ]
+  },
+  {
+    "id": "in", "group": "Nasal vowels", "name": "in / ain / un", "spelled": "in, im, ain, aim, ein, un, um", "ipa": ["ɛ̃", "œ̃"],
+    "how": "Spread your lips as for the “a” in bank and send the air through your nose. No n at the end.",
+    "note": "A vowel is nasal only when n or m ends the syllable. If a vowel follows, or the n is doubled, the n is pronounced normally: une /yn/, bonne /bɔn/.",
+    "examples": [
+      {"french": "le pain", "ipa": "lə pɛ̃", "english": "the bread"},
+      {"french": "le vin", "ipa": "lə vɛ̃", "english": "the wine"},
+      {"french": "la main", "ipa": "la mɛ̃", "english": "the hand"},
+      {"french": "le chien", "ipa": "lə ʃjɛ̃", "english": "the dog"}
+    ]
+  },
+  {
+    "id": "r", "group": "Consonants", "name": "r", "spelled": "r, rr", "ipa": ["ʁ", "r", "ʀ"],
+    "how": "Made in the throat, where you say “k”. Keep the tip of your tongue down behind your lower teeth and let the air rub softly at the back, like a gentle gargle. The tongue tip never curls up as in English.",
+    "examples": [
+      {"french": "rouge", "ipa": "ʁuʒ", "english": "red"},
+      {"french": "Paris", "ipa": "paʁi", "english": "Paris"},
+      {"french": "merci", "ipa": "mɛʁsi", "english": "thank you"},
+      {"french": "trois", "ipa": "tʁwa", "english": "three"}
+    ]
+  },
+  {
+    "id": "j", "group": "Consonants", "name": "j and soft g", "spelled": "j, and g before e, i, y", "ipa": ["ʒ"],
+    "how": "Like the “s” in measure. There is no “d” in front, unlike the English j.",
+    "examples": [
+      {"french": "je", "ipa": "ʒə", "english": "I"},
+      {"french": "le jour", "ipa": "lə ʒuʁ", "english": "the day"},
+      {"french": "manger", "ipa": "mɑ̃ʒe", "english": "to eat"},
+      {"french": "rouge", "ipa": "ʁuʒ", "english": "red"}
+    ]
+  },
+  {
+    "id": "ch", "group": "Consonants", "name": "ch", "spelled": "ch", "ipa": ["ʃ"],
+    "how": "Always “sh” as in shoe, never “tch”.",
+    "examples": [
+      {"french": "le chat", "ipa": "lə ʃa", "english": "the cat"},
+      {"french": "le chien", "ipa": "lə ʃjɛ̃", "english": "the dog"},
+      {"french": "chaud", "ipa": "ʃo", "english": "hot"},
+      {"french": "la bouche", "ipa": "la buʃ", "english": "the mouth"}
+    ]
+  },
+  {
+    "id": "gn", "group": "Consonants", "name": "gn", "spelled": "gn", "ipa": ["ɲ"],
+    "how": "Like “ny” in canyon, said as one sound.",
+    "examples": [
+      {"french": "la montagne", "ipa": "la mɔ̃taɲ", "english": "the mountain"},
+      {"french": "l'oignon", "ipa": "lɔɲɔ̃", "english": "the onion"},
+      {"french": "gagner", "ipa": "ɡaɲe", "english": "to win"},
+      {"french": "la campagne", "ipa": "la kɑ̃paɲ", "english": "the countryside"}
+    ]
+  },
+  {
+    "id": "ui", "group": "Consonants", "name": "ui (as in nuit)", "spelled": "u before another vowel: ui, ué, ua", "ipa": ["ɥ"],
+    "how": "Start with your lips rounded for the French u and glide quickly into the next vowel. It is not “wee”.",
+    "examples": [
+      {"french": "huit", "ipa": "ɥit", "english": "eight"},
+      {"french": "la nuit", "ipa": "la nɥi", "english": "the night"},
+      {"french": "la pluie", "ipa": "la plɥi", "english": "the rain"},
+      {"french": "le fruit", "ipa": "lə fʁɥi", "english": "the fruit"}
+    ]
+  },
+  {
+    "id": "ill", "group": "Consonants", "name": "ill / il / y", "spelled": "ill, il after a vowel, y", "ipa": ["j"],
+    "how": "Sounds like the “y” in yes.",
+    "note": "A few common words keep a real l: la ville /la vil/, mille /mil/.",
+    "examples": [
+      {"french": "la fille", "ipa": "la fij", "english": "the girl"},
+      {"french": "le soleil", "ipa": "lə sɔlɛj", "english": "the sun"},
+      {"french": "la famille", "ipa": "la famij", "english": "the family"},
+      {"french": "le yaourt", "ipa": "lə jauʁt", "english": "the yoghurt"}
+    ]
+  },
+  {
+    "id": "silent-endings", "group": "Reading rules", "name": "Silent final consonants", "spelled": "-d, -p, -s, -t, -x, -z",
+    "how": "Most consonants at the end of a word are silent, especially d, p, s, t, x and z. The letters c, r, f and l are usually pronounced (think of CaReFuL).",
+    "note": "The verb ending -er is the exception for r: parler ends in the sound é.",
+    "examples": [
+      {"french": "petit", "ipa": "pəti", "english": "small"},
+      {"french": "grand", "ipa": "ɡʁɑ̃", "english": "big"},
+      {"french": "le chat", "ipa": "lə ʃa", "english": "the cat"},
+      {"french": "avec", "ipa": "avɛk", "english": "with"},
+      {"french": "la mer", "ipa": "la mɛʁ", "english": "the sea"},
+      {"french": "neuf", "ipa": "nœf", "english": "nine"}
+    ]
+  },
+  {
+    "id": "final-e", "group": "Reading rules", "name": "Final e", "spelled": "-e",
+    "how": "An e without an accent at the end of a word is silent, but it wakes up the consonant before it. Listen to each pair.",
+    "examples": [
+      {"french": "petit", "ipa": "pəti", "english": "small (masculine)"},
+      {"french": "petite", "ipa": "pətit", "english": "small (feminine)"},
+      {"french": "grand", "ipa": "ɡʁɑ̃", "english": "big (masculine)"},
+      {"french": "grande", "ipa": "ɡʁɑ̃d", "english": "big (feminine)"},
+      {"french": "vert", "ipa": "vɛʁ", "english": "green (masculine)"},
+      {"french": "verte", "ipa": "vɛʁt", "english": "green (feminine)"}
+    ]
+  },
+  {
+    "id": "silent-h", "group": "Reading rules", "name": "h", "spelled": "h",
+    "how": "The letter h is never pronounced.",
+    "examples": [
+      {"french": "l'homme", "ipa": "lɔm", "english": "the man"},
+      {"french": "l'hôtel", "ipa": "lotɛl", "english": "the hotel"},
+      {"french": "huit", "ipa": "ɥit", "english": "eight"},
+      {"french": "l'heure", "ipa": "lœʁ", "english": "the hour"}
+    ]
+  },
+  {
+    "id": "qu", "group": "Reading rules", "name": "qu", "spelled": "qu",
+    "how": "Just “k”. There is no “w” sound.",
+    "examples": [
+      {"french": "qui", "ipa": "ki", "english": "who"},
+      {"french": "quatre", "ipa": "katʁ", "english": "four"},
+      {"french": "la musique", "ipa": "la myzik", "english": "the music"},
+      {"french": "le bouquet", "ipa": "lə bukɛ", "english": "the bouquet"}
+    ]
+  },
+  {
+    "id": "liaison", "group": "Reading rules", "name": "Liaison",
+    "how": "A final consonant that is normally silent is pronounced when the next word starts with a vowel sound, and it joins that word.",
+    "examples": [
+      {"french": "les amis", "ipa": "lez‿ami", "english": "the friends"},
+      {"french": "un enfant", "ipa": "œ̃n‿ɑ̃fɑ̃", "english": "a child"},
+      {"french": "vous avez", "ipa": "vuz‿ave", "english": "you have"},
+      {"french": "deux heures", "ipa": "døz‿œʁ", "english": "two o'clock"}
+    ]
+  },
+  {
+    "id": "rhythm", "group": "Reading rules", "name": "Rhythm",
+    "how": "Every syllable gets about the same length, and only the last syllable of a group of words is a little longer. Do not punch one syllable the way English does.",
+    "examples": [
+      {"french": "le chocolat", "ipa": "lə ʃɔkɔla", "english": "the chocolate"},
+      {"french": "la télévision", "ipa": "la televizjɔ̃", "english": "the television"},
+      {"french": "l'animal", "ipa": "lanimal", "english": "the animal"},
+      {"french": "le restaurant", "ipa": "lə ʁɛstoʁɑ̃", "english": "the restaurant"}
+    ]
+  }
+]
