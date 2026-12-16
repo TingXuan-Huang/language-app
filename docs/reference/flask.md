@@ -10,7 +10,7 @@
 
 | Function / class | What it does | Used in |
 |---|---|---|
-| `Flask(__name__, static_folder=..., static_url_path="")` | Creates the app and serves the files in `static/` from the site root. | `server` |
+| `Flask(__name__, static_folder=..., static_url_path="")` | Creates the app and serves the files in `imagier/static/` from the site root. | `server` |
 | `@app.get(path)`, `@app.post(path)`, `@app.delete(path)` | Connects a web address to a Python function. `<int:card_id>` in the path becomes a function argument. | `server` |
 | `request.json` | The JSON body the page sent, as a dict. | `server` |
 | `request.args.get(name, default, type=int)` | A value from the address after `?`, converted to a number. | `server` |
@@ -38,6 +38,6 @@ app.run(port=8321)
 ## Gotchas
 
 - The built-in server is for one person on their own computer. It warns about this on start; that is expected here.
-- `request.json` only works when the page sends the header `Content-Type: application/json` (our `static/api.js` does).
-- Port 5000, Flask's default, is taken by AirPlay on recent Macs. We use 8321 (see `settings.py`).
-- After editing a `.py` file, stop the server with Ctrl+C and start it again. Edits to files in `static/` only need a page reload.
+- `request.json` only works when the page sends the header `Content-Type: application/json` (our `imagier/static/api.js` does).
+- Port 5000, Flask's default, is taken by AirPlay on recent Macs. We use 8321 (see `imagier/settings.py`).
+- After editing a `.py` file, stop the server with Ctrl+C and start it again. Edits to files in `imagier/static/` only need a page reload.

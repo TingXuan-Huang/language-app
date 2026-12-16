@@ -2,7 +2,7 @@
 
 from datetime import date, timedelta
 
-import schedule
+from imagier.learning import schedule
 
 RECENT_DAYS = 7  # window for accuracy and "hardest words"
 HARDEST_COUNT = 5

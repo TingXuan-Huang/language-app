@@ -13,7 +13,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 
-from settings import CONTACT
+from imagier.settings import CONTACT
 
 USER_AGENT = f"ImagierPrototype/0.1 (personal French-learning app; {CONTACT})"  # Wikimedia wants a name and a contact
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"

@@ -3,7 +3,7 @@
 It lets you try every screen before spending anything. Real cards come from card_agent.py.
 """
 
-from wordtools import bare_word
+from imagier.wordtools import bare_word
 
 
 def _card(french, kind, gender, ipa, say_it, definition_fr, example_fr, translation, example_translation, homophones, emoji):

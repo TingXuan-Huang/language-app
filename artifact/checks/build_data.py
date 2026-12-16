@@ -1,18 +1,20 @@
 """Write the artifact's js/data.js from the local app's data files, so both versions share one source.
 
-Run it after changing data/starter_words.txt, data/french_sounds.json or demo_cards.py:
+Run it after changing imagier/data/starter_words.txt, imagier/data/french_sounds.json or imagier/cards/demo_cards.py:
     python artifact/checks/build_data.py
 """
 import json, sys
 from pathlib import Path
 
-app = Path(__file__).resolve().parents[2]  # the local app, at the top of this repository
-sys.path.insert(0, str(app))
-import demo_cards  # noqa: E402
+project = Path(__file__).resolve().parents[2]  # the top folder of this repository
+sys.path.insert(0, str(project))
+from imagier.cards import demo_cards  # noqa: E402
 
-words = [l.strip() for l in (app / "data/starter_words.txt").read_text(encoding="utf-8").splitlines()
+data = project / "imagier" / "data"
+
+words = [l.strip() for l in (data / "starter_words.txt").read_text(encoding="utf-8").splitlines()
          if l.strip() and not l.startswith("#")]
-sounds = json.loads((app / "data/french_sounds.json").read_text(encoding="utf-8"))
+sounds = json.loads((data / "french_sounds.json").read_text(encoding="utf-8"))
 keep = ["french", "kind", "gender", "ipa", "say_it", "definition_fr", "example_fr", "translation",
         "example_translation", "homophones", "emoji"]
 cards = [{k: c[k] for k in keep} for c in demo_cards.CARDS]

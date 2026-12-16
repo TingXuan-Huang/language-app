@@ -16,7 +16,7 @@ You need Python 3.10 or newer and Chrome.
    pip install -r requirements.txt
    ```
 
-2. Open `settings.py` and put your email in `CONTACT`. Wikimedia's picture library asks every
+2. Open `imagier/settings.py` and put your email in `CONTACT`. Wikimedia's picture library asks every
    app to say who is calling.
 
 3. Give the app your Claude API key, in the same terminal. Keep the key out of every file here.
@@ -26,10 +26,10 @@ You need Python 3.10 or newer and Chrome.
    $env:ANTHROPIC_API_KEY = "sk-ant-..."          (Windows PowerShell)
    ```
 
-4. Start it and open http://localhost:8321 in Chrome:
+4. Start it from this folder and open http://localhost:8321 in Chrome:
 
    ```
-   python server.py
+   python -m imagier
    ```
 
 Without step 3 the app starts in **demo mode**: ten ready-made words with emoji instead of
@@ -156,35 +156,59 @@ now" overrides this when you want more.
 
 ## How it is built
 
-Each file does one job. Python files are in this folder, the page is in `static/`.
+```
+language-app/
+├── imagier/             the local app (Python)
+│   ├── server.py        the web addresses the page calls
+│   ├── settings.py      the few settings you are most likely to change
+│   ├── wordtools.py     small helpers for French words
+│   ├── cards/           making word cards: Claude's agent, picture search, demo cards
+│   ├── learning/        schedule, progress, pronunciation, the coach, starter words
+│   ├── storage/         cards, answers and spoken tries on disk
+│   ├── data/            the starter word list and the French sounds guide
+│   └── static/          the page
+├── tests/               the local app's tests
+├── docs/                reference notes, the hosting guide, the README's pictures
+├── artifact/            the version that runs inside Claude
+├── Dockerfile           for hosting the local app online
+└── requirements.txt
+```
+
+Each file does one job.
 
 | File | What it does | To extend it |
 |---|---|---|
-| `settings.py` | Model, effort, translation language, your contact, port | Change `TRANSLATE_TO` to `"Chinese (Simplified)"` for Chinese translations and tips |
-| `schedule.py` | When a word comes back, how many new words today | Change `INTERVAL_DAYS`, `NEW_PER_DAY`, `LEARNING_LIMIT` |
-| `store.py` | Cards in SQLite, pictures in a folder | Add a name to `CARD_FIELDS` for a new card field |
-| `history.py` | Exercise answers and spoken tries | Add a table next to `reviews` and `attempts` |
-| `starter_words.py`, `data/starter_words.txt` | The 150 common words, in teaching order | Edit the text file |
-| `progress.py` | The tracker's numbers | Add a key to `summarize()` |
-| `pronunciation.py`, `data/french_sounds.json` | Did the mic hear the word; which sounds go wrong | Add a sound to the JSON file |
-| `images.py` | Picture search in Wikimedia Commons and Openverse | Add a `_parse_...` function for another library |
-| `card_prompt.py` | What the agent is told, and its three tools | Edit the wording to change how cards are written |
-| `card_agent.py` | The loop in which Claude searches, looks and saves a card | Add a tool and a branch in the loop |
-| `coach.py` | Claude's note on your pronunciation | Edit its instructions |
-| `demo_cards.py` | Ten ready-made cards for demo mode | Add cards to `CARDS` |
-| `server.py` | Web addresses the page calls | Add a route; chat would be a new file of routes |
-| `static/session.js`, `exercises.js` | Today's flow and the three exercises | Add an exercise function and name it in `askQuestion` |
-| `static/card.js` | How a card looks and sounds | |
-| `static/speech.js` | Speaking and listening in the browser | Swap in recorded voices here |
-| `static/lookup.js`, `deck.js`, `sounds.js`, `progress.js` | One screen each | |
+| `imagier/settings.py` | Model, effort, translation language, your contact, port | Change `TRANSLATE_TO` to `"Chinese (Simplified)"` for Chinese translations and tips |
+| `imagier/server.py` | Web addresses the page calls | Add a route; chat would be a new file of routes |
+| `imagier/cards/card_prompt.py` | What the agent is told, and its three tools | Edit the wording to change how cards are written |
+| `imagier/cards/card_agent.py` | The loop in which Claude searches, looks and saves a card | Add a tool and a branch in the loop |
+| `imagier/cards/images.py` | Picture search in Wikimedia Commons and Openverse | Add a `_parse_...` function for another library |
+| `imagier/cards/demo_cards.py` | Ten ready-made cards for demo mode | Add cards to `CARDS` |
+| `imagier/learning/schedule.py` | When a word comes back, how many new words today | Change `INTERVAL_DAYS`, `NEW_PER_DAY`, `LEARNING_LIMIT` |
+| `imagier/learning/progress.py` | The tracker's numbers | Add a key to `summarize()` |
+| `imagier/learning/pronunciation.py`, `imagier/data/french_sounds.json` | Did the mic hear the word; which sounds go wrong | Add a sound to the JSON file |
+| `imagier/learning/coach.py` | Claude's note on your pronunciation | Edit its instructions |
+| `imagier/learning/starter_words.py`, `imagier/data/starter_words.txt` | The 150 common words, in teaching order | Edit the text file |
+| `imagier/storage/store.py` | Cards in SQLite, pictures in a folder | Add a name to `CARD_FIELDS` for a new card field |
+| `imagier/storage/history.py` | Exercise answers and spoken tries | Add a table next to `reviews` and `attempts` |
+| `imagier/static/session.js`, `exercises.js` | Today's flow and the three exercises | Add an exercise function and name it in `askQuestion` |
+| `imagier/static/card.js` | How a card looks and sounds | |
+| `imagier/static/speech.js` | Speaking and listening in the browser | Swap in recorded voices here |
+| `imagier/static/lookup.js`, `deck.js`, `sounds.js`, `progress.js` | One screen each | |
 
 `docs/reference/` has a one-page note for each package and outside service the code uses.
+
+## Host it online
+
+To open the local app from your phone or another computer, put it on a server. The
+`Dockerfile` is ready for that: online, the app asks for a password and keeps your words on
+the host's disk. `docs/hosting.md` walks through it step by step on Render.
 
 ## What it costs
 
 Reviews, sounds and listening cost nothing. Each new card is a few requests to Claude with
 six small pictures attached; my estimate, not yet measured, is a few US cents per card with
-`claude-sonnet-5-5` at medium effort. `claude-haiku-5-5` in `settings.py` is much cheaper.
+`claude-sonnet-5-5` at medium effort. `claude-haiku-5-5` in `imagier/settings.py` is much cheaper.
 
 ## Simplified for now
 
@@ -197,8 +221,9 @@ six small pictures attached; my estimate, not yet measured, is a few US cents pe
 - **The voice is the computer's own.** Quality depends on the French voice installed.
 - **Cards are made while you wait.** A new card can take half a minute or so (not yet timed
   against the real service); the day's cards are made one after another while you study.
-- **One learner, one computer.** No accounts, no sync, Flask's built-in server.
-- **No database migrations.** See the note in `store.py` before adding card fields.
+- **One learner.** No accounts and no sync. On your computer the app uses Flask's built-in
+  server; online it uses gunicorn and one password.
+- **No database migrations.** See the note in `imagier/storage/store.py` before adding card fields.
 - The shortcuts are marked `TODO(prototype)` in the code.
 
 ## Tests

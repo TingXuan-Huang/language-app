@@ -1,7 +1,7 @@
 # Web Speech API reference
 
 - **What it is:** Speech features built into the browser: reading text aloud and turning speech into text.
-- **Why we use it:** `static/speech.js` says French words (normal and slow) and listens to the learner for the "Say it" check. It is free and needs no key.
+- **Why we use it:** `imagier/static/speech.js` says French words (normal and slow) and listens to the learner for the "Say it" check. It is free and needs no key.
 - **Version checked:** not a package; behaviour checked in Chrome on 2026-12-13 with a stand-in for the microphone and the voice
 - **Install:** none
 - **Official docs:** https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API

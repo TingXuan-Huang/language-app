@@ -2,7 +2,7 @@
 
 import anthropic
 
-from settings import EFFORT, MODEL
+from imagier.settings import EFFORT, MODEL
 
 MAX_TOKENS = 6000  # ceiling for the reply, Claude's thinking included
 

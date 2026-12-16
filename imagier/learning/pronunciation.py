@@ -9,9 +9,9 @@ import json
 import unicodedata
 from pathlib import Path
 
-from wordtools import bare_word
+from imagier.wordtools import bare_word
 
-SOUNDS_FILE = Path(__file__).parent / "data" / "french_sounds.json"
+SOUNDS_FILE = Path(__file__).parents[1] / "data" / "french_sounds.json"
 MIN_TRIES = 3  # spoken tries needed before a sound is judged
 NASAL_MARK = "̃"  # the tilde above a nasal vowel, e.g. in ɑ̃
 

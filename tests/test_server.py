@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fake_claude
-import images
-import server
+from imagier import server
+from imagier.cards import images
 from test_agent import APPLE, COMMONS_ANSWER, JPEG
 
 TODAY = date.today().isoformat()
@@ -145,3 +145,19 @@ def test_with_a_key_claude_makes_the_card_and_the_picture_is_saved():
 if __name__ == "__main__":
     from run_all import run_module
     run_module(sys.modules[__name__])
+
+
+def test_online_the_app_asks_for_its_password():
+    import base64
+    with tempfile.TemporaryDirectory() as folder:
+        app = _fresh_app(folder)
+        assert app.get("/api/status").status_code == 200, "no password on your own computer"
+        server.APP_PASSWORD = "correct horse"
+        try:
+            asked = app.get("/")
+            assert asked.status_code == 401 and asked.headers["WWW-Authenticate"].startswith("Basic")
+            basic = lambda password: {"Authorization": "Basic " + base64.b64encode(f"me:{password}".encode()).decode()}
+            assert app.get("/api/status", headers=basic("wrong")).status_code == 401
+            assert app.get("/api/status", headers=basic("correct horse")).status_code == 200
+        finally:
+            server.APP_PASSWORD = ""

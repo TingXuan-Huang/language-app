@@ -8,10 +8,10 @@ import base64
 
 import anthropic
 
-import images
-from card_prompt import MAX_SEARCHES, PICTURES_PER_SEARCH, SYSTEM_PROMPT, TEXT_FIELDS, TOOLS
-from settings import EFFORT, MODEL
-from wordtools import bare_word
+from imagier.cards import images
+from imagier.cards.card_prompt import MAX_SEARCHES, PICTURES_PER_SEARCH, SYSTEM_PROMPT, TEXT_FIELDS, TOOLS
+from imagier.settings import EFFORT, MODEL
+from imagier.wordtools import bare_word
 
 MAX_TOKENS = 8000  # ceiling for one reply from Claude, its thinking included
 MAX_TURNS = 7  # requests to Claude for one card before giving up

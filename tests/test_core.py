@@ -7,13 +7,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import history
-import progress
-import pronunciation
-import schedule
-import starter_words
-import store
-from wordtools import bare_word
+from imagier.learning import progress, pronunciation, schedule, starter_words
+from imagier.storage import history, store
+from imagier.wordtools import bare_word
 
 TODAY = date(2026, 12, 14)
 

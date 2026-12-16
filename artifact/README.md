@@ -8,7 +8,7 @@ It asks Claude through the account of whoever opens it, so it needs no API key.
 
 | | Local app | Artifact |
 |---|---|---|
-| Claude | Your API key, from `server.py` | The viewer's own Claude account |
+| Claude | Your API key, from `imagier/server.py` | The viewer's own Claude account |
 | Pictures | Photos from Wikimedia Commons and Openverse | A drawing by Claude, checked once and redrawn if unclear, or your own photo |
 | Storage | `my_data/` on your computer | The artifact's own storage, private to each viewer |
 | Voice and mic | The browser's built-in voice and speech recognition | Claude's voice and dictation |
@@ -29,7 +29,7 @@ Exam-style texts are written by Claude, never copied from real exams.
 - `js/app.js`: switches between screens.
 - `js/api.js` and `js/backend.js`: the screens ask for data by the same addresses the local app's
   server answers (`/api/today`, `/api/cards` and so on). `api.js` sends each one to a function
-  in `backend.js`, which does in the page what `server.py` does.
+  in `backend.js`, which does in the page what `imagier/server.py` does.
 - `js/agent.js`: makes word cards and drawings.
 - `js/tutor.js`: makes reading and writing tasks, grades answers and writing, and suggests books.
 - `js/peek.js` and `js/translate.js`: the tappable French words, the word panel and the
@@ -65,5 +65,6 @@ python readme_shots.py        # retakes the screenshots in docs/images/ for the 
 All three scripts need Chrome installed. Each one ends with `... CHECK PASSED` or lists the problems
 it found. Screenshots go to `checks/shots/`, which git ignores.
 
-After changing `data/starter_words.txt`, `data/french_sounds.json` or `demo_cards.py`, run
+After changing `imagier/data/starter_words.txt`, `imagier/data/french_sounds.json` or
+`imagier/cards/demo_cards.py`, run
 `python artifact/checks/build_data.py` to rebuild `js/data.js`.

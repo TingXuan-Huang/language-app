@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from wordtools import bare_word
+from imagier.wordtools import bare_word
 
-WORDS_FILE = Path(__file__).parent / "data" / "starter_words.txt"
+WORDS_FILE = Path(__file__).parents[1] / "data" / "starter_words.txt"
 
 
 def load_words(path=WORDS_FILE):

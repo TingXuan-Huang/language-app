@@ -34,7 +34,7 @@ def list_attempts(db):
 
 
 if __name__ == "__main__":
-    import store
+    from imagier.storage import store
 
     db = store.open_db(":memory:")
     card_id = store.add_card(db, {"word": "rue", "french": "la rue", "ipa": "la ʁy"})

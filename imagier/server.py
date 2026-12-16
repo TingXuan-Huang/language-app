@@ -1,8 +1,9 @@
 """The local web server: serves the page and answers its requests by calling the other modules.
 
-Run it with:  python server.py   then open http://localhost:8321
+Run it from the top folder of the project with:  python -m imagier   then open http://localhost:8321
 """
 
+import hmac
 import mimetypes
 import os
 from datetime import date
@@ -11,31 +12,39 @@ from pathlib import Path
 import anthropic
 from flask import Flask, jsonify, request, send_from_directory
 
-import card_agent
-import coach
-import demo_cards
-import history
-import images
-import progress
-import pronunciation
-import schedule
-import starter_words
-import store
-from settings import CONTACT, PORT, TRANSLATE_TO
-from wordtools import bare_word
+from imagier.cards import card_agent, demo_cards, images
+from imagier.learning import coach, progress, pronunciation, schedule, starter_words
+from imagier.settings import APP_PASSWORD, CONTACT, HOSTED, PORT, TRANSLATE_TO
+from imagier.storage import history, store
+from imagier.wordtools import bare_word
 
-HERE = Path(__file__).parent
-MY_DATA = Path(os.environ.get("IMAGIER_DATA") or HERE / "my_data")  # your words and pictures live here
+HERE = Path(__file__).parent  # the imagier folder; the page is in its static/ folder
+MY_DATA = Path(os.environ.get("IMAGIER_DATA") or HERE.parent / "my_data")  # your words and pictures live here
 DB_FILE = MY_DATA / "words.db"
 PICTURES = MY_DATA / "pictures"
 
 mimetypes.add_type("text/javascript", ".js")  # some Windows setups serve .js as text/plain, which browsers refuse
 app = Flask(__name__, static_folder=str(HERE / "static"), static_url_path="")
 
+if HOSTED and not APP_PASSWORD:
+    raise SystemExit("Imagier is hosted online (IMAGIER_HOSTED=1) but APP_PASSWORD is not set. "
+                     "Set it in your host's dashboard, so that only you can open the app.")
+
+
+@app.before_request
+def _ask_for_password():
+    """Online, the browser asks for the password once (any user name) and remembers it."""
+    if not APP_PASSWORD:
+        return None  # on your own computer: no password
+    given = request.authorization.password if request.authorization else ""
+    if hmac.compare_digest((given or "").encode(), APP_PASSWORD.encode()):
+        return None
+    return "Imagier needs its password.", 401, {"WWW-Authenticate": 'Basic realm="Imagier"'}
+
 
 def _db():
-    # TODO(prototype): a new connection per request and Flask's built-in server suit one person on one
-    # computer. Sharing the app with others would need a real web server and sign-in.
+    # TODO(prototype): a new connection per request suits one learner. Online, gunicorn runs the app behind
+    # one password (see docs/hosting.md); several learners would need accounts and their own words.
     return store.open_db(DB_FILE)
 
 
@@ -223,7 +232,11 @@ def sounds():
     return jsonify(pronunciation.load_sounds())
 
 
-if __name__ == "__main__":
+def main():
     mode = "Claude makes the cards" if _has_key() else "DEMO MODE, no ANTHROPIC_API_KEY found: ten ready-made cards"
     print(f"\n  Imagier is running. Open http://localhost:{PORT}\n  {mode}\n")
     app.run(port=PORT)
+
+
+if __name__ == "__main__":
+    main()

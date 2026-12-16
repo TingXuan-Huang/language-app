@@ -16,11 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import anthropic
 
-import card_agent
-import coach
-import demo_cards
 import fake_claude
-import images
+from imagier.cards import card_agent, demo_cards, images
+from imagier.learning import coach
 
 JPEG = b"\xff\xd8\xff\xe0" + b"fake jpeg bytes"
 PNG = b"\x89PNG\r\n\x1a\n" + b"fake png bytes"
@@ -290,7 +288,7 @@ def test_coach_sends_the_evidence_and_returns_the_note():
 
 
 def test_demo_cards_cover_the_first_ten_starter_words():
-    import starter_words
+    from imagier.learning import starter_words
 
     for word in starter_words.load_words()[:10]:
         card = demo_cards.make_card(word)
