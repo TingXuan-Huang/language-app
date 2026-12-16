@@ -1,0 +1,257 @@
+/* Imagier looks like a French school notebook: ink-blue writing on white paper, a red margin
+   line, and each word written on Seyès ruling (the lined paper French children learn to write on).
+   At night the same notebook turns dark, with pale ink. */
+
+/* Imagier Sans is a cut-down Andika, a typeface made for people learning to read. The regular
+   weight includes the phonetic alphabet, so nasal vowels such as ɑ̃ are drawn correctly. */
+@font-face { font-family: "Imagier Sans"; font-weight: 400; font-display: swap; src: url("fonts/imagier-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Imagier Sans"; font-weight: 700; font-display: swap; src: url("fonts/imagier-sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Playwrite FR Moderne"; font-weight: 400; font-display: swap; src: url("fonts/playwrite-fr-moderne-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fdfdfb, #1a1c22);
+  --sheet: light-dark(#ffffff, #23262e);     /* buttons, inputs, pasted pictures */
+  --ink: light-dark(#1c2b6d, #e3e7f8);       /* fountain-pen blue, used instead of black */
+  --ink-deep: light-dark(#101b4d, #ffffff);
+  --pencil: light-dark(#59628a, #a4abc8);    /* secondary text */
+  --rule: light-dark(#e1e5f7, #2b2f3b);      /* faint ruling */
+  --rule-strong: light-dark(#b4bdea, #47506e); /* the line you write on */
+  --margin: light-dark(#e0485a, #ff7787);    /* margin line; also feminine nouns and wrong answers */
+  --masculine: light-dark(#1e5fd0, #86afff);
+  --good: light-dark(#17805a, #52c995);
+  --marker: light-dark(#ffe76a, #6a5c12);    /* highlighter */
+  --row: 2rem;                               /* height of one ruled row */
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Imagier Sans", system-ui, sans-serif;
+}
+
+/* The notebook margin holds the navigation. */
+#tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1.5rem 1rem;
+  border-right: 2px solid var(--margin);
+}
+.wordmark { font: 400 1.5rem/1.6 "Playwrite FR Moderne", cursive; margin-bottom: 1.25rem; }
+#tabs button { border: 0; background: none; padding: 0.35rem 0.3rem; min-height: 44px; font-size: 1.05rem; border-radius: 0; }
+.language { margin-top: 1.5rem; font-size: 0.9rem; color: var(--pencil); }
+.language select { display: block; margin-top: 0.25rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--rule-strong); border-radius: 0.35rem; padding: 0.35rem 0.5rem; min-height: 44px; }
+#tabs button[aria-current="page"] { background: linear-gradient(transparent 45%, var(--marker) 45%); font-weight: 700; }
+
+#page { padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 48rem; }
+#notice { margin: 0 0 1.5rem; padding: 0.6rem 0.9rem; background: var(--marker); }
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.75rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.5rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--rule-strong); }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+p { margin: 0 0 0.75rem; max-width: 38rem; }
+a { color: inherit; }
+.lead { font-size: 1.2rem; }
+.hint, .credit, .gloss, .spelled { color: var(--pencil); font-size: 0.95rem; font-weight: 400; }
+.ipa { color: var(--pencil); font-weight: 400; }
+
+button, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.35rem;
+  background: var(--sheet);
+}
+button:hover:not(:disabled) { background: var(--marker); }
+button:disabled { cursor: default; opacity: 0.55; }
+button.primary { background: var(--ink); color: var(--paper); }
+button.primary:hover:not(:disabled) { background: var(--ink-deep); }
+button.link, button.sentence { border: 0; background: none; padding: 0; text-align: left; border-radius: 0; min-height: 0; }
+button.link { text-decoration: underline; color: var(--pencil); }
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; box-shadow: 0 0 0 1px var(--ink); }
+input[type="text"], input[type="search"] {
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid var(--rule-strong);
+  background: var(--sheet);
+  min-width: 0;
+  flex: 1 1 12rem;
+  font-size: 1.2rem;
+}
+.buttons, .write, .accents { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.write { align-items: center; max-width: 30rem; }
+.accents { flex-basis: 100%; }
+.accents button { padding: 0.15rem 0.6rem; border-color: var(--rule-strong); }
+
+/* A picture, pasted onto the page. */
+.picture {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;  /* show the whole photo: cropping could cut off the very thing it shows */
+  padding: 0.4rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  margin: 0 0 1rem;
+}
+.picture.emoji { display: grid; place-items: center; font-size: clamp(4rem, 22vw, 9rem); line-height: 1; }
+
+/* The French word, written on Seyès ruling. Each line of text takes two ruled rows, and the
+   padding is tuned to the typeface so that the letters stand on a strong line at any font size. */
+.word-line {
+  max-width: 26rem;
+  margin: 0 0 0.5rem;
+  padding: calc(var(--row) - 0.4em) 0.5rem 0.4em calc(var(--row) / 2);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: calc(var(--row) * 2);
+  background-image:
+    linear-gradient(var(--rule-strong) 1px, transparent 1px),
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 100% var(--row), 100% calc(var(--row) / 4), var(--row) 100%;
+  border-left: 2px solid var(--margin);
+}
+.article.m { color: var(--masculine); }
+.article.f { color: var(--margin); }
+
+.card .ipa { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.say-it { color: var(--pencil); border-left: 2px solid var(--rule-strong); padding-left: 0.75rem; }
+.sentence { display: block; font-size: 1.15rem; margin: 0 0 0.5rem; }
+.sentence::before { content: "▸ "; color: var(--pencil); }
+.sentence.example { font-style: italic; }
+.translation { margin-top: 0.5rem; }
+.heard { min-height: 1.5em; }
+.heard.good { color: var(--good); font-weight: 700; }
+.heard.bad { color: var(--margin); font-weight: 700; }
+button.next { margin-top: 1rem; }
+
+/* Exercises */
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 34rem; margin-bottom: 1rem; }
+.choice { padding: 0.5rem; font-size: 1.3rem; font-weight: 700; }
+.choice .picture { margin: 0; max-width: none; border: 0; padding: 0; }
+.choices.words .choice { padding: 0.9rem 0.5rem; }
+.choice.right { border-color: var(--good); box-shadow: 0 0 0 3px var(--good); opacity: 1; }
+.choice.wrong { border-color: var(--margin); box-shadow: 0 0 0 3px var(--margin); }
+
+/* My words */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.tile { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.4rem; text-align: left; font-weight: 700; border-color: var(--rule-strong); }
+.tile .picture { margin: 0 0 0.25rem; border: 0; padding: 0; font-size: 3.5rem; }
+.level { font-size: 0.85rem; font-weight: 400; color: var(--pencil); }
+.level.familiar { color: var(--masculine); }
+.level.known { color: var(--good); }
+.opened:not(:empty) { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule-strong); }
+
+/* Sounds */
+.spelled { margin-left: 0.4rem; }
+.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.example-word { display: flex; flex-direction: column; align-items: flex-start; padding: 0.4rem 0.7rem; border-color: var(--rule-strong); text-align: left; }
+.example-word .fr { font-size: 1.25rem; font-weight: 700; }
+
+/* Progress */
+.level-bar { display: flex; max-width: 38rem; height: var(--row); margin-bottom: 0.4rem; border: 1px solid var(--ink); }
+.level-bar span { display: grid; place-items: center; min-width: 1.75rem; font-size: 0.9rem; font-weight: 700; }
+.level-bar .learning { background: var(--marker); }
+.level-bar .familiar { background: var(--rule-strong); }
+.level-bar .known { background: var(--good); color: var(--paper); }
+table { border-collapse: collapse; max-width: 38rem; width: 100%; margin-bottom: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.95rem; color: var(--pencil); font-weight: 400; }
+td:last-child, th:last-child { white-space: nowrap; }
+tr.weak td:last-child { color: var(--margin); font-weight: 700; }
+td .say-it { margin: 0.3rem 0 0; font-size: 0.95rem; }
+.misses { padding-left: 1.2rem; }
+.coach-note { white-space: pre-wrap; margin-top: 1rem; }
+.coach-note:not(:empty) { border-left: 2px solid var(--margin); padding-left: 0.9rem; }
+
+/* Test */
+.meaning { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
+.missed { padding-left: 1.2rem; }
+.missed li { margin-bottom: 0.35rem; }
+
+/* Read & write: the four stages as a row of tabs, then the stage's tasks */
+.stage-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.5rem; margin: 1rem 0 1.5rem; max-width: 44rem; }
+.stage-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; text-align: left; border-color: var(--rule-strong); }
+.stage-tab[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 -4px 0 var(--marker); }
+.task-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; max-width: 44rem; margin-bottom: 1rem; }
+.task-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; text-align: left; padding: 0.9rem 1rem; }
+.task-choice strong { font-size: 1.2rem; }
+.notice-inline { padding: 0.4rem 0.7rem; border-left: 3px solid var(--marker); }
+.text-fr { max-width: 38rem; margin: 0.5rem 0 0.75rem; padding: 0.9rem 1.1rem; font-size: 1.25rem; line-height: 1.7; white-space: pre-wrap;
+  background: var(--sheet); border: 1px solid var(--rule-strong); border-left: 2px solid var(--margin); }
+.glossary ul, .history, .mistakes, .book-list ul { padding-left: 1.2rem; max-width: 40rem; }
+.glossary li, .mistakes li { margin-bottom: 0.4rem; }
+.questions { max-width: 40rem; }
+.question { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border: 1px solid var(--rule-strong); border-radius: 0.35rem; }
+.question legend, .question > label { font-weight: 700; padding: 0 0.2rem; }
+.question.right { border-color: var(--good); }
+.question.wrong { border-color: var(--margin); }
+.option { display: flex; align-items: center; gap: 0.4rem; min-height: 44px; }
+.option input { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
+.question input[type="text"] { display: block; width: 100%; margin-top: 0.4rem; }
+textarea { display: block; width: 100%; max-width: 38rem; padding: 0.6rem 0.75rem; font: inherit; font-size: 1.15rem; line-height: 1.6; color: var(--ink);
+  background: var(--sheet); border: 1.5px solid var(--rule-strong); border-radius: 0.35rem; }
+.writing { max-width: 38rem; margin-bottom: 1rem; }
+.writing .accents { margin: 0.5rem 0; }
+.book { margin-bottom: 1rem; }
+.book p { margin: 0.25rem 0 0.4rem; }
+button.small { min-height: 36px; padding: 0.15rem 0.6rem; font-size: 0.9rem; margin-left: 0.25rem; }
+button.sentence.inline { display: inline; font-size: inherit; font-weight: 700; margin: 0; }
+button.sentence.inline::before { content: none; }
+.button-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 0.35rem; text-decoration: none; }
+.button-link:hover { background: var(--marker); }
+tr.current td { font-weight: 700; }
+
+/* Tap a French word to see its card */
+button.word-tap { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; color: inherit; text-align: inherit;
+  text-decoration: underline dotted var(--rule-strong); text-underline-offset: 0.2em; }
+button.word-tap { cursor: pointer; }
+button.word-tap:hover { background: var(--marker); }
+button.translate { margin-left: 0.2rem; font-size: 0.9rem; font-weight: 400; font-style: normal; }
+.tr { display: block; margin: 0.2rem 0 0.3rem; color: var(--pencil); font-size: 0.95rem; font-weight: 400; font-style: normal; line-height: 1.45; }
+.q-line { margin: 0 0 0.3rem; font-weight: 700; }
+.question > .tr { margin: 0 0 0.3rem 0.2rem; }
+.option { border-radius: 0.3rem; }
+.option:has(input:checked) { background: var(--sheet); box-shadow: inset 3px 0 0 var(--ink); }
+.option .pick { display: inline-flex; flex: none; align-items: center; gap: 0.3rem; min-width: 44px; min-height: 44px; padding: 0 0.35rem; font-weight: 700; cursor: pointer; }
+.synonyms { font-size: 1.15rem; }
+.word-peek .definition, .word-peek .example { margin: 0.4rem 0; font-size: 1.1rem; line-height: 1.5; }
+.word-peek .example { font-style: italic; }
+.word-peek { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; width: min(24rem, calc(100vw - 2rem)); max-height: min(85vh, 42rem); overflow: auto;
+  padding: 0.9rem 1rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0.35rem; box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.2); }
+.peek-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.peek-word { flex: 1; font-size: 1.4rem; }
+.word-peek .picture { max-width: none; }
+.word-peek .word-line { font-size: 1.8rem; }
+.peek-add { margin-top: 0.75rem; }
+@media (max-width: 52rem) { .word-peek { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; } }
+
+@media (max-width: 52rem) {
+  body { grid-template-columns: 1fr; }
+  #tabs { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; padding: 0.5rem 1rem; border-right: 0; border-bottom: 2px solid var(--margin); }
+  .language { margin: 0 0 0 auto; display: flex; align-items: center; gap: 0.4rem; }
+  .language select { margin: 0; }
+  .wordmark { margin: 0 0.5rem 0 0; font-size: 1.2rem; }
+  .word-line { font-size: 2.1rem; }
+}
+
+/* Your own photo picker stays hidden; the "Use my own photo" button opens it. */
+.actions input[type="file"] { display: none; }
+select:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }

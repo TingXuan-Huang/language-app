@@ -112,6 +112,13 @@ that the real `anthropic` client talks to, and the picture libraries by saved sa
 What they cannot show is how good Claude's cards and picture choices are, or whether the
 live picture searches answer as documented: the first real run on your computer tests that.
 
+## The artifact version
+
+`artifact/` holds a version of Imagier that runs inside Claude as an artifact, with no server
+and no API key. It adds a Test screen, a Read & write section with four stages, and a word
+panel: tap any French word to see its picture, French definition and synonyms. See
+`artifact/README.md`.
+
 ## Ideas for later
 
 Daily chat with the agent once you know enough words, recorded human voices, a per-sound
