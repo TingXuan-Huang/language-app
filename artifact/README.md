@@ -16,6 +16,9 @@ It asks Claude through the account of whoever opens it, so it needs no API key.
 | Read & write | No | Four stages (sentences, short texts, book passages, open writing), made one task at a time and saved |
 | Word panel | No | Tap any French word to see its picture, French definition, synonyms and hidden translation, and add it to your words |
 
+For pictures of every screen and how to use it, see "How to use it" in the
+[main README](../README.md#how-to-use-it).
+
 On Read & write, everything Claude writes starts in French, and each translation stays hidden
 behind its own Translate button. Book passages only come from works in the public domain.
 Exam-style texts are written by Claude, never copied from real exams.
@@ -53,7 +56,13 @@ python artifact_check.py      # today's session, look up, my words, sounds, prog
 python features_check.py      # Test, Read & write, the word panel, French-first tasks
 ```
 
-Both scripts need Chrome installed. Each one ends with `... CHECK PASSED` or lists the problems
+```
+python readme_shots.py        # retakes the screenshots in docs/images/ for the main README
+```
+
+`readme_samples.js` gives the screenshots their sample words, drawings and tasks.
+
+All three scripts need Chrome installed. Each one ends with `... CHECK PASSED` or lists the problems
 it found. Screenshots go to `checks/shots/`, which git ignores.
 
 After changing `data/starter_words.txt`, `data/french_sounds.json` or `demo_cards.py`, run

@@ -1,5 +1,6 @@
 // Test stand-in for Claude's artifact platform (window.claude.use), injected before the page loads.
 // Options come from window.__fake = {sample, db, tts, dictation, assets} (all on by default).
+// window.__answers(prompt), when set, can answer a call to Claude before the canned answers below.
 // Records what the page asked for in window.__log; database documents persist in localStorage.
 (() => {
   const opts = Object.assign({ sample: true, db: true, user: true, tts: true, dictation: true, assets: true }, window.__fake || {});
@@ -66,6 +67,8 @@
     log.sample.push({ kind: "json", prompt, options: { ...options, images: options.images ? options.images.length : 0 } });
     await new Promise((r) => setTimeout(r, window.__sampleDelay ?? 120));
     if (window.__sampleError) throw { code: window.__sampleError, message: "test" };
+    const custom = window.__answers?.(prompt, options); // readme_samples.js can answer first
+    if (custom !== undefined) return custom;
     const asked = prompt.match(/Word from the learner: (.*)\n/);
     if (asked) {
       const key = bare(asked[1]);
