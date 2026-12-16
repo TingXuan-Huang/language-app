@@ -2,3 +2,4 @@ my_data/
 __pycache__/
 .venv/
 card-demo.*
+artifact/checks/shots/

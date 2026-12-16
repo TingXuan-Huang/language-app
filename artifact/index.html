@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imagier</title>
+  <meta name="claude:search" content="Imagier is a picture-first French vocabulary trainer that works like a child's picture-word book. Each day you meet a few common French words as a drawing and a sound before seeing them written, then practise with picture, listening and spelling exercises and a say-and-spell test. Graded reading and writing tasks go from single sentences to book passages and open writing. It has a French sounds guide, a microphone pronunciation check, a word collection and a progress tracker, styled like a French school notebook with ruled lines and a red margin.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="tabs" aria-label="Screens">
+    <span class="wordmark" lang="fr">Imagier</span>
+    <button type="button" data-screen="today">Today</button>
+    <button type="button" data-screen="test">Test</button>
+    <button type="button" data-screen="reading">Read &amp; write</button>
+    <button type="button" data-screen="lookup">Look up</button>
+    <button type="button" data-screen="words">My words</button>
+    <button type="button" data-screen="sounds">Sounds</button>
+    <button type="button" data-screen="progress">Progress</button>
+  </nav>
+  <div id="page">
+    <p id="notice" hidden></p>
+    <main id="screen"><p class="hint">Loading your words.</p></main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
